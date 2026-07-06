@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>참 잘했어요 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#8B95A1; --line:#E5E8EB;
+  --blue:#3182F6; --blue-soft:#E8F3FF; --green:#1BB871; --green-soft:#E6F8F0;
+  --red:#F04452; --yellow:#FFB331; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--bg); color:var(--text);
+  -webkit-user-select:none; user-select:none;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+input{font-family:inherit;font-size:16px;color:var(--text)}
+
+/* ===== 홈 ===== */
+#home{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.greet h1{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.greet .date{font-size:16px;color:var(--sub);margin-top:6px;font-weight:500}
+.greet .cheer{font-size:16px;color:var(--blue);margin-top:4px;font-weight:600}
+.top-btns{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{
+  width:52px;height:52px;border-radius:16px;background:var(--card);
+  font-size:24px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+.icon-btn:active{transform:scale(.93)}
+
+/* 요약 카드 */
+.summary{
+  display:flex;gap:12px;margin:20px 0;flex-wrap:wrap;
+}
+.pill{
+  flex:1;min-width:150px;background:var(--card);border-radius:var(--radius);
+  padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+.pill .label{font-size:13px;color:var(--sub);font-weight:600}
+.pill .value{font-size:22px;font-weight:800;margin-top:4px;letter-spacing:-.3px}
+.pill .value small{font-size:14px;color:var(--sub);font-weight:600}
+
+/* 진행바 */
+.progress-wrap{background:var(--card);border-radius:var(--radius);padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:24px}
+.progress-head{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:10px}
+.progress-head .count{color:var(--blue)}
+.bar{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar > div{height:100%;background:linear-gradient(90deg,#5AA2FF,var(--blue));border-radius:99px;width:0%;transition:width .5s cubic-bezier(.22,1,.36,1)}
+
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.columns{grid-template-columns:1fr}}
+.panel{border-radius:24px;padding:18px 16px 8px}
+.panel.chal{background:#E4EEFD;border:1.5px solid #CFE1FB}
+.panel.chore{background:#FCF1DA;border:1.5px solid #F6E3BC}
+.section-title{font-size:19px;font-weight:800;margin:2px 4px 14px;display:flex;align-items:center;gap:8px;letter-spacing:-.3px}
+.section-title .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.panel.chal .badge{background:#fff;color:#1B64DA}
+.panel.chore .badge{background:#fff;color:#B77800}
+.section-title .sub-label{font-size:12px;font-weight:600;margin-left:auto}
+.panel.chal .sub-label{color:#1B64DA}
+.panel.chore .sub-label{color:#B77800}
+
+/* 미션 카드 */
+.item-card{
+  display:flex;align-items:center;gap:16px;background:var(--card);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.05);
+  transition:transform .12s, background .25s;
+  position:relative;overflow:hidden;
+}
+.item-card:active{transform:scale(.97)}
+.item-card .emoji{
+  width:56px;height:56px;border-radius:18px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;
+  transition:background .25s;
+}
+.item-card .info{flex:1;min-width:0}
+.item-card .name{font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1.35}
+.item-card .meta{font-size:14px;color:var(--sub);margin-top:3px;font-weight:500}
+.item-card .check{
+  width:40px;height:40px;border-radius:50%;border:3px solid var(--line);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;
+  transition:all .25s;
+}
+.item-card .check{border-color:#C9DDFB}
+.item-card.done{background:var(--blue-soft)}
+.item-card.done .emoji{background:#fff}
+.item-card.done .name{color:#1B64DA}
+.item-card.done .meta{color:var(--blue);font-weight:700}
+.item-card.done .check{background:var(--blue);border-color:var(--blue);animation:pop .35s cubic-bezier(.22,1.6,.36,1)}
+.item-card.chore .check{border-color:#FFE0B0}
+.item-card.chore.done{background:#FFF7E8}
+.item-card.chore.done .name{color:#B77800}
+.item-card.chore.done .meta{color:#E8930C}
+.item-card.chore.done .check{background:var(--yellow);border-color:var(--yellow)}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.empty{color:var(--sub);font-size:15px;background:var(--card);border-radius:var(--radius);padding:24px;text-align:center}
+
+/* 칭찬 토스트 */
+#toast{
+  position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(150px);
+  background:var(--text);color:#fff;font-size:17px;font-weight:700;
+  padding:14px 26px;border-radius:22px;z-index:300;transition:transform .35s cubic-bezier(.22,1.4,.36,1);
+  max-width:86vw;width:max-content;text-align:center;line-height:1.45;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== 도장 오버레이 ===== */
+#stamp-overlay{
+  position:fixed;inset:0;background:rgba(25,31,40,.55);z-index:400;
+  display:none;align-items:center;justify-content:center;flex-direction:column;
+  backdrop-filter:blur(4px);
+}
+#stamp-overlay.show{display:flex}
+.stamp{
+  width:290px;height:290px;border-radius:50%;background:#fff;
+  border:8px double var(--red);color:var(--red);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  transform:rotate(-10deg);
+  animation:stampIn .6s cubic-bezier(.22,1.6,.36,1);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.stamp .flower{font-size:64px;line-height:1}
+.stamp .txt{font-size:40px;font-weight:900;letter-spacing:2px}
+.stamp .who{font-size:17px;font-weight:700;color:var(--text)}
+@keyframes stampIn{0%{transform:rotate(-10deg) scale(3);opacity:0}60%{transform:rotate(-10deg) scale(.92);opacity:1}100%{transform:rotate(-10deg) scale(1)}}
+#stamp-overlay .stamp-msg{
+  margin-top:28px;color:#fff;font-size:21px;font-weight:800;text-align:center;
+  padding:0 24px;line-height:1.5;text-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+#stamp-overlay .close-hint{margin-top:18px;color:#fff;font-size:15px;font-weight:600;opacity:.8;animation:blink 1.6s infinite}
+
+/* 중간 축하 배너 */
+#banner-bg{
+  position:fixed;inset:0;background:rgba(25,31,40,.45);z-index:350;
+  display:none;align-items:center;justify-content:center;padding:24px;
+  backdrop-filter:blur(3px);
+}
+#banner-bg.show{display:flex}
+#banner{
+  background:var(--card);border-radius:26px;padding:32px 34px 26px;
+  text-align:center;max-width:440px;width:100%;
+  box-shadow:0 24px 70px rgba(0,0,0,.3);
+  animation:rise .4s cubic-bezier(.22,1.5,.36,1);
+}
+#banner .b-emoji{font-size:56px;line-height:1.2}
+#banner .b-title{font-size:25px;font-weight:900;margin-top:10px;letter-spacing:-.4px}
+#banner .b-msg{font-size:19px;color:var(--text);margin-top:12px;font-weight:700;line-height:1.65;word-break:keep-all}
+#banner .b-btn{width:100%;margin-top:24px;padding:17px;font-size:17px}
+#banner.chal .b-title{color:#1B64DA}
+#banner.chore .b-title{color:#E8930C}
+#banner.chore .b-btn{background:var(--yellow)}
+@keyframes blink{50%{opacity:.4}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:401;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ===== 모달 공통 ===== */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(25,31,40,.5);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:var(--card);border-radius:24px;padding:28px;width:100%;max-width:420px;
+  max-height:88vh;overflow-y:auto;
+  animation:rise .3s cubic-bezier(.22,1.2,.36,1);
+}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:20px;font-weight:800;margin-bottom:14px;letter-spacing:-.3px}
+.modal p{font-size:15px;color:var(--sub);line-height:1.5}
+.modal .btn-row{display:flex;gap:10px;margin-top:22px}
+.btn{
+  flex:1;padding:15px;border-radius:14px;font-size:16px;font-weight:700;
+  background:var(--bg);color:var(--text);transition:transform .1s;
+}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{background:#FFEBED;color:var(--red)}
+.gate-q{font-size:30px;font-weight:800;text-align:center;margin:18px 0;letter-spacing:1px}
+.gate-input{
+  width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;
+  font-size:22px;text-align:center;font-weight:700;outline:none;
+}
+.gate-input:focus{border-color:var(--blue)}
+
+/* ===== 설정 & 캘린더 (풀스크린 페이지) ===== */
+.page{
+  position:fixed;inset:0;background:var(--bg);z-index:100;display:none;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.page.show{display:block}
+.page-inner{max-width:760px;margin:0 auto;padding:20px 20px 60px}
+.page-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.page-head h2{font-size:24px;font-weight:800;flex:1;letter-spacing:-.4px}
+.back-btn{width:44px;height:44px;border-radius:14px;background:var(--card);font-size:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+
+.set-card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.set-card h4{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.set-card h4 .hint{font-size:12px;color:var(--sub);font-weight:500;margin-left:auto}
+.field-input{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none;background:#fff;
+}
+.field-input:focus{border-color:var(--blue)}
+
+.sort-item{
+  display:flex;align-items:center;gap:8px;background:var(--bg);
+  border-radius:14px;padding:10px;margin-bottom:8px;
+}
+.sort-item.dragging{opacity:.55;outline:2px dashed var(--blue)}
+.drag-handle{
+  width:38px;height:44px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--sub);cursor:grab;touch-action:none;flex-shrink:0;
+}
+.sort-item input{border:1.5px solid transparent;background:#fff;border-radius:10px;padding:10px 10px;outline:none;min-width:0}
+.sort-item input:focus{border-color:var(--blue)}
+.sort-item .name-in{flex:1}
+.sort-item .amount-in{width:92px;text-align:right}
+.sort-item .date-in{width:135px;font-size:13px;color:var(--sub)}
+.sort-item .del-btn{width:36px;height:36px;border-radius:10px;color:var(--red);font-size:17px;flex-shrink:0}
+.sort-row2{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.sort-row2 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sort-row2 .row .tilde{color:var(--sub);font-size:13px}
+.add-btn{
+  width:100%;padding:13px;border-radius:12px;background:var(--blue-soft);color:var(--blue);
+  font-size:15px;font-weight:700;margin-top:4px;
+}
+.add-btn.ghost{background:#fff;border:1.5px dashed var(--line);color:var(--sub)}
+.btn-pair{display:flex;gap:8px}
+
+/* 기간 빠른 선택 칩 */
+.chip{
+  padding:7px 12px;border-radius:99px;background:#fff;border:1.5px solid var(--line);
+  font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;flex-shrink:0;
+}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.clear{border-style:dashed}
+
+/* 예시 고르기 */
+.ex-cat{font-size:15px;font-weight:800;margin:16px 2px 8px}
+.ex-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;background:var(--bg);border-radius:12px;margin-bottom:6px;
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+.ex-item:active{transform:scale(.98)}
+.ex-item .mark{font-weight:800;color:var(--blue);flex-shrink:0}
+.ex-item.added{opacity:.45}
+.ex-item.added .mark{color:var(--green)}
+
+/* 날씨 카드 */
+.weather-card{
+  display:flex;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:var(--radius);
+  padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);margin:-6px 0 20px;
+}
+.weather-card[hidden]{display:none}
+.w-day{flex:1;min-width:145px;display:flex;flex-direction:column;gap:3px}
+.w-when{font-size:13px;color:var(--sub);font-weight:700}
+.w-main{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.w-temp{font-size:14px;font-weight:600}
+.w-rain{font-size:13px;color:var(--blue);font-weight:700}
+.w-tip{
+  flex-basis:100%;background:var(--blue-soft);color:#1B64DA;font-size:15px;font-weight:700;
+  padding:12px 14px;border-radius:12px;line-height:1.45;word-break:keep-all;
+}
+
+/* 챌린지 진행 도장 */
+.stamp-row{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+.stamp-dot{
+  width:17px;height:17px;border-radius:50%;border:1.5px dashed #A8C8F0;
+  display:flex;align-items:center;justify-content:center;
+}
+.stamp-dot.hit{border:none;font-size:15px;line-height:1}
+
+/* 저금통 코인 */
+.coin{position:fixed;left:0;top:0;z-index:380;font-size:26px;pointer-events:none}
+#piggy-pill.bump{animation:bump .45s cubic-bezier(.22,1.6,.36,1)}
+@keyframes bump{35%{transform:scale(1.14)}}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.toggle-row .t-label{font-size:15px;font-weight:600}
+.toggle-row .t-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.switch{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex-shrink:0}
+.switch.on{background:var(--blue)}
+.switch::after{
+  content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.switch.on::after{left:25px}
+
+/* 캘린더 */
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px}
+.cal-nav h3{font-size:20px;font-weight:800;min-width:130px;text-align:center}
+.cal-nav button{width:40px;height:40px;border-radius:12px;background:var(--card);font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--card);
+  border-radius:var(--radius);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+.cal-dow{text-align:center;font-size:13px;font-weight:700;color:var(--sub);padding:6px 0}
+.cal-dow.sun{color:var(--red)}
+.cal-day{
+  aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:600;position:relative;
+}
+.cal-day .num{color:var(--text)}
+.cal-day.other .num{color:#D1D6DB}
+.cal-day.today{background:var(--blue-soft)}
+.cal-day.today .num{color:var(--blue);font-weight:800}
+.cal-day .mark{font-size:20px;line-height:1}
+.cal-day .partial{font-size:10px;color:var(--blue);font-weight:700}
+.cal-day.has:active{background:var(--bg)}
+.cal-stats{display:flex;gap:12px;margin-top:16px}
+.detail-list{margin-top:10px}
+.detail-list .d-item{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:15px;font-weight:600;border-bottom:1px solid var(--bg)}
+.detail-list .d-item.no{color:var(--sub);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ============ 홈 ============ -->
+<div id="home">
+  <div class="top">
+    <div class="greet">
+      <h1 id="greeting">안녕!</h1>
+      <div class="date" id="today-date"></div>
+      <div class="cheer" id="cheer-msg"></div>
+    </div>
+    <div class="top-btns">
+      <button class="icon-btn" id="btn-cal" aria-label="달력">📅</button>
+      <button class="icon-btn" id="btn-settings" aria-label="설정">⚙️</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="pill">
+      <div class="label">🔥 연속 성공</div>
+      <div class="value"><span id="streak">0</span><small>일</small></div>
+    </div>
+    <div class="pill" id="piggy-pill">
+      <div class="label">🐷 내 저금통 (오늘)</div>
+      <div class="value"><span id="today-earned">0</span><small>원</small></div>
+    </div>
+    <div class="pill">
+      <div class="label">🗓️ 이번 달 도장</div>
+      <div class="value"><span id="month-stamps">0</span><small>개</small></div>
+    </div>
+  </div>
+
+  <div class="weather-card" id="weather-card" hidden></div>
+
+  <div class="progress-wrap">
+    <div class="progress-head">
+      <span>오늘의 미션</span>
+      <span class="count" id="progress-count">0 / 0</span>
+    </div>
+    <div class="bar"><div id="progress-bar"></div></div>
+  </div>
+
+  <div class="columns">
+    <div class="panel chal">
+      <div class="section-title">🏆 나의 챌린지 <span class="badge" id="chal-badge"></span><span class="sub-label">매일 도전해요</span></div>
+      <div id="challenge-list"></div>
+    </div>
+    <div class="panel chore">
+      <div class="section-title">🏡 집안일 돕기 <span class="badge" id="chore-badge"></span><span class="sub-label">우리 집을 함께 돌봐요</span></div>
+      <div id="chore-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 칭찬 토스트 -->
+<div id="toast"></div>
+
+<!-- 도장 오버레이 -->
+<div id="stamp-overlay">
+  <div class="stamp">
+    <div class="flower">💮</div>
+    <div class="txt">참 잘했어요!</div>
+    <div class="who" id="stamp-who"></div>
+  </div>
+  <div class="stamp-msg" id="stamp-q"></div>
+  <div class="close-hint">화면을 누르면 닫혀요</div>
+</div>
+
+<!-- 중간 축하 배너 -->
+<div id="banner-bg">
+  <div id="banner">
+    <div class="b-emoji" id="b-emoji"></div>
+    <div class="b-title" id="b-title"></div>
+    <div class="b-msg" id="b-msg"></div>
+    <button class="btn primary b-btn" id="b-close">다 읽었어요! 👍</button>
+  </div>
+</div>
+
+<!-- ============ 캘린더 페이지 ============ -->
+<div class="page" id="calendar-page">
+  <div class="page-inner">
+    <div class="page-head">
+      <button class="back-btn" data-close="calendar-page">←</button>
+      <h2>이번 달 도장 모으기</h2>
+    </div>
+    <div class="cal-nav">
+      <button id="cal-prev">◀</button>
+      <h3 id="cal-title"></h3>
+      <button id="cal-next">▶</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-stats summary">
+      <div class="pill"><div class="label">💮 성공한 날</div><div class="value"><span id="cal-success">0</span><small>일</small></div></div>
+      <div class="pill"><div class="label">💰 이번 달 모은 용돈</div><div class="value"><span id="cal-earned">0</span><small>원</small></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 설정 페이지 ============ -->
+<div class="page" id="settings-page">
+  <div class="page-inner">
+    <div class="page-head">
+      <button class="back-btn" id="settings-back">←</button>
+      <h2>설정</h2>
+      <button class="btn primary" id="settings-save" style="flex:0 0 auto;padding:12px 28px">저장</button>
+    </div>
+
+    <div class="set-card">
+      <h4>👶 아이 이름</h4>
+      <input class="field-input" id="set-name" placeholder="아이 이름을 입력하세요">
+    </div>
+
+    <div class="set-card">
+      <h4>🏆 챌린지 <span class="hint">≡ 를 눌러 순서를 바꿀 수 있어요</span></h4>
+      <div id="set-challenges"></div>
+      <div class="btn-pair">
+        <button class="add-btn" id="add-challenge">+ 챌린지 추가</button>
+        <button class="add-btn ghost" id="pick-challenge">💡 예시에서 고르기</button>
+      </div>
+    </div>
+
+    <div class="set-card">
+      <h4>🏡 집안일 돕기 <span class="hint">≡ 를 눌러 순서를 바꿀 수 있어요</span></h4>
+      <div id="set-chores"></div>
+      <div class="btn-pair">
+        <button class="add-btn" id="add-chore">+ 집안일 추가</button>
+        <button class="add-btn ghost" id="pick-chore">💡 예시에서 고르기</button>
+      </div>
+    </div>
+
+    <div class="set-card">
+      <h4>📱 태블릿 설정</h4>
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">화면 항상 켜두기</div>
+          <div class="t-sub">태블릿 화면이 꺼지지 않게 해요 · 가장 확실한 방법은 태블릿 설정에서 화면 시간 제한을 늘리는 거예요</div>
+        </div>
+        <div class="switch" id="wake-toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">효과음</div>
+          <div class="t-sub">완료할 때 소리가 나요</div>
+        </div>
+        <div class="switch on" id="sound-toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">칭찬 읽어주기</div>
+          <div class="t-sub">칭찬 메시지를 소리 내어 읽어줘요</div>
+        </div>
+        <div class="switch on" id="speak-toggle"></div>
+      </div>
+      <div class="toggle-row" style="flex-wrap:wrap;gap:10px">
+        <div style="flex:1 1 100%">
+          <div class="t-label">읽어주기 목소리</div>
+          <div class="t-sub">이 기기에서 쓸 수 있는 목소리 중 가장 자연스러운 것을 골라보세요</div>
+        </div>
+        <select class="field-input" id="voice-select" style="flex:1;min-width:0"></select>
+        <button class="btn" style="flex:0 0 auto;padding:12px 16px" id="voice-preview">미리 듣기</button>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">날씨 보여주기</div>
+          <div class="t-sub">오늘·내일 날씨로 내일 옷차림을 준비해요</div>
+        </div>
+        <div class="switch on" id="weather-toggle"></div>
+      </div>
+      <div class="toggle-row" style="flex-wrap:wrap;gap:10px">
+        <div style="flex:1 1 100%">
+          <div class="t-label">날씨 지역</div>
+          <div class="t-sub">자동(위치 권한)이 안 되면 가까운 도시를 직접 선택해 주세요</div>
+        </div>
+        <select class="field-input" id="city-select" style="flex:1;min-width:0"></select>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">전체 화면</div>
+          <div class="t-sub">브라우저 메뉴를 숨겨요</div>
+        </div>
+        <button class="btn" style="flex:0 0 auto;padding:10px 18px" id="fullscreen-btn">전체 화면 켜기</button>
+      </div>
+    </div>
+
+    <div class="set-card">
+      <h4>🗑️ 데이터</h4>
+      <button class="btn danger" style="width:100%" id="reset-all">모든 기록 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- 부모 확인 모달 -->
+<div class="modal-bg" id="gate-modal">
+  <div class="modal">
+    <h3>🔒 부모님 확인</h3>
+    <p>설정은 부모님만 열 수 있어요.<br>아래 문제의 답을 입력해 주세요.</p>
+    <div class="gate-q" id="gate-question"></div>
+    <input class="gate-input" id="gate-answer" type="number" inputmode="numeric" placeholder="정답">
+    <div class="btn-row">
+      <button class="btn" data-close="gate-modal">취소</button>
+      <button class="btn primary" id="gate-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 완료 취소 확인 모달 -->
+<div class="modal-bg" id="undo-modal">
+  <div class="modal">
+    <h3 id="undo-title">완료를 취소할까요?</h3>
+    <p>아직 안 한 걸로 바꿀 수 있어요.</p>
+    <div class="btn-row">
+      <button class="btn" data-close="undo-modal">아니요</button>
+      <button class="btn primary" id="undo-ok">네, 취소할래요</button>
+    </div>
+  </div>
+</div>
+
+<!-- 저장 안 함 확인 모달 -->
+<div class="modal-bg" id="discard-modal">
+  <div class="modal">
+    <h3>저장하지 않고 나갈까요?</h3>
+    <p>변경한 내용이 있어요. 저장하지 않으면 사라져요.</p>
+    <div class="btn-row">
+      <button class="btn" data-close="discard-modal">계속 수정</button>
+      <button class="btn danger" id="discard-ok">저장 안 하고 나가기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 예시 고르기 모달 -->
+<div class="modal-bg" id="example-modal">
+  <div class="modal">
+    <h3 id="ex-title"></h3>
+    <p>항목을 누르면 목록에 추가돼요. 여러 개 골라도 좋아요.</p>
+    <div id="ex-list"></div>
+    <div class="btn-row">
+      <button class="btn primary" data-close="example-modal" id="ex-done">완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- 날짜 상세 모달 -->
+<div class="modal-bg" id="day-modal">
+  <div class="modal">
+    <h3 id="day-title"></h3>
+    <div class="detail-list" id="day-detail"></div>
+    <div class="btn-row">
+      <button class="btn primary" data-close="day-modal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= 데이터 ================= */
+const KEY = 'kidsChallengeBoard.v1';
+const uid = () => Math.random().toString(36).slice(2, 10);
+const fmtDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayStr = () => fmtDate(new Date());
+const comma = n => (n||0).toLocaleString('ko-KR');
+
+function defaultState(){
+  return {
+    childName: '우리 아이',
+    challenges: [
+      {id: uid(), name: '밥 30분 안에 먹기', start: '', end: ''},
+      {id: uid(), name: '스스로 양치하기', start: '', end: ''},
+      {id: uid(), name: '아침에 스스로 세수하기', start: '', end: ''},
+    ],
+    chores: [
+      {id: uid(), name: '식사 전에 숟가락·젓가락·포크 세팅하기', amount: 100},
+      {id: uid(), name: '놀았던 장난감 스스로 정리하기', amount: 100},
+      {id: uid(), name: '읽었던 책 스스로 정리하기', amount: 100},
+    ],
+    today: todayStr(),
+    done: { challenges: {}, chores: {} },
+    stampShown: false,
+    chalCelebrated: false,
+    choreCelebrated: false,
+    sound: true,
+    speak: true,
+    voiceName: '',
+    weatherOn: true,
+    weatherLoc: null,
+    weatherCity: '',
+    weatherCache: null,
+    keepAwake: false,
+    history: {}   // 'YYYY-MM-DD': {c:[ids], h:[ids], ct, ht, all, earned}
+  };
+}
+
+let state;
+try { state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+catch(e){ state = defaultState(); }
+
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const $ = s => document.querySelector(s);
+
+// 같은 앱이 다른 창/탭에도 열려 있을 때, 그쪽의 저장을 이 창에도 반영해
+// 오래된 메모리 상태가 최신 기록을 덮어쓰는 것을 막는다
+window.addEventListener('storage', e => {
+  if(e.key !== KEY || !e.newValue) return;
+  try{
+    state = Object.assign(defaultState(), JSON.parse(e.newValue));
+    if(!$('#settings-page').classList.contains('show')) renderHome();
+  }catch(err){}
+});
+
+/* ================= 유틸 ================= */
+const EMOJI_RULES = [
+  ['밥|식사|먹기','🍚'], ['양치|이빨|치카','🪥'], ['세수|씻','🧼'], ['숟가락|젓가락|포크|수저|세팅','🍴'],
+  ['장난감','🧸'], ['책','📚'], ['옷','👕'], ['신발','👟'], ['잠|자기|일찍','😴'], ['인사','🙋'],
+  ['숙제|공부','✏️'], ['심부름','🏃'], ['물|화분','🪴'], ['쓰레기|분리수거','♻️'], ['이불','🛏️'], ['설거지|그릇','🍽️'],
+];
+function emojiFor(name){
+  for(const [pat, emo] of EMOJI_RULES) if(new RegExp(pat).test(name)) return emo;
+  return '⭐';
+}
+
+function challengeActive(c, dateStr){
+  const d = dateStr || todayStr();
+  if(c.start && d < c.start) return false;
+  if(c.end && d > c.end) return false;
+  return true;
+}
+function activeChallenges(){ return state.challenges.filter(c => challengeActive(c)); }
+
+function ddayLabel(c){
+  if(!c.end) return '매일매일 도전!';
+  const t = todayStr();
+  if(t > c.end) return '기간 종료';
+  const diff = Math.round((new Date(c.end+'T00:00:00') - new Date(t+'T00:00:00')) / 86400000);
+  return diff === 0 ? '오늘까지! D-DAY' : `도전 기간 D-${diff}`;
+}
+
+/* ================= 히스토리 & 자정 리셋 ================= */
+function syncHistory(){
+  const cDone = Object.keys(state.done.challenges).filter(id => state.done.challenges[id]);
+  const hDone = Object.keys(state.done.chores).filter(id => state.done.chores[id]);
+  const ct = activeChallenges().length;
+  const ht = state.chores.length;
+  const earned = state.chores.filter(c => state.done.chores[c.id]).reduce((s,c) => s + (Number(c.amount)||0), 0);
+  const total = ct + ht;
+  const all = total > 0 && cDone.length >= ct && hDone.length >= ht;
+  state.history[state.today] = {c: cDone, h: hDone, ct, ht, all, earned};
+  save();
+  return {all, earned, doneCount: cDone.length + hDone.length, total};
+}
+
+function checkRollover(){
+  const t = todayStr();
+  if(state.today !== t){
+    syncHistory();                 // 어제 기록 확정
+    state.today = t;
+    state.done = {challenges:{}, chores:{}};
+    state.stampShown = false;
+    state.chalCelebrated = false;
+    state.choreCelebrated = false;
+    syncHistory();
+    renderHome();
+  }
+}
+setInterval(() => { checkRollover(); renderDateLine(); updateWeather(); }, 30000);
+
+/* ================= 효과음 ================= */
+let actx = null;
+function playNotes(notes){
+  if(!state.sound) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume();
+    notes.forEach(([freq, start, dur]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, actx.currentTime + start);
+      g.gain.exponentialRampToValueAtTime(0.25, actx.currentTime + start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + start + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(actx.currentTime + start); o.stop(actx.currentTime + start + dur + 0.05);
+    });
+  }catch(e){}
+}
+const ding = () => playNotes([[880,0,.18],[1318,.12,.25]]);
+const fanfare = () => playNotes([[523,0,.2],[659,.14,.2],[784,.28,.2],[1047,.42,.5],[1319,.6,.6]]);
+
+/* ================= 성취 피드백 메시지 ================= */
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+// 챌린지 1개 완료 — 노력·끈기·성장을 알아주는 말
+const PRAISE_CHALLENGE = [
+  '끝까지 포기하지 않았네! 💪',
+  '스스로 해보려고 한 게 정말 멋졌어 ✨',
+  '전보다 훨씬 자연스러워졌네! 🌱',
+  '계속 하니까 점점 쉬워지지? 😉',
+  '하나씩 차근차근 해내고 있구나 👏',
+  '연습한 만큼 늘고 있네 📈',
+  '오늘 또 하나 해냈네! 🔥',
+  '어려웠는데도 해봤구나, 대단해!',
+];
+// 집안일 1개 완료 — 가족에게 기여한 몫을 알아주는 말
+const PRAISE_CHORE = [
+  '네 힘으로 용돈을 벌었네!',
+  '스스로 해내는 모습, 믿음직한걸?',
+  '덕분에 집이 반짝반짝해졌어 ✨',
+  '가족을 도와주는 멋진 손이야 🙌',
+  '책임감이 쑥쑥 자라고 있네!',
+  '또 하나의 경험을 쌓았네!',
+  '우리 가족이 함께 사는 집을 네가 같이 돌봐줘서 정말 든든해.',
+  '네 덕분에 엄마 아빠가 오늘 한결 편해졌어.',
+  '가족을 위해 움직인 거, 아무나 못 하는 멋진 일이야.',
+  '네가 도와주니까 우리 집이 더 포근해졌어.',
+  '우리 집에 네 손길이 닿은 곳이 하나 더 늘었네.',
+  '이제 이 일은 너한테 믿고 맡겨도 되겠는걸?',
+];
+// 챌린지 전부 완료 — 도전 자체를 가치 있게 만드는 말
+const MSG_CHAL_ALL = [
+  '어려웠는데도 끝까지 해냈구나.',
+  '포기하지 않고 다 해낸 게 정말 멋져.',
+  '도전한 사람이 결국 성장하는 거야.',
+  '오늘도 한 단계 올라갔네.',
+  '오늘의 너는 어제보다 조금 더 강해졌어.',
+];
+// 집안일 전부 완료 — 가족 기여의 보람을 느끼게 하는 말
+const MSG_CHORE_ALL = [
+  '스스로 번 용돈이라 더 값진 거야.',
+  '네 몫을 다 해내는 모습이 정말 든든해.',
+  '오늘도 네 힘으로 해냈네.',
+  '우리 가족이 함께 사는 집을 네가 같이 돌봐줘서 정말 든든해.',
+  '오늘 우리 집이 편안한 건 네 덕분이야.',
+  '가족의 하루를 도운 진짜 우리 집 일꾼이네!',
+];
+// 전부 완료(도장) — 아이 스스로 성취를 느끼게 하는 질문
+const MSG_STAMP = [
+  '해내고 나니까 기분이 어때?',
+  '오늘은 뭐가 가장 잘된 것 같아?',
+  '가장 뿌듯했던 순간은 언제였어?',
+  '이번에는 어떻게 성공한 것 같아?',
+  '내일도 이렇게 해보고 싶어?',
+];
+
+let toastTimer = null;
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ================= 폭죽 ================= */
+function confetti(n = 70){
+  const colors = ['#3182F6','#FFB331','#1BB871','#F04452','#9C6BFF','#FF7AB2'];
+  for(let i = 0; i < n; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.width = el.style.height = (7 + Math.random()*9) + 'px';
+    el.style.animationDuration = (1.6 + Math.random()*1.8) + 's';
+    el.style.animationDelay = (Math.random()*0.6) + 's';
+    if(Math.random() < 0.4) el.style.borderRadius = '50%';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4200);
+  }
+}
+
+/* ================= 홈 렌더링 ================= */
+function renderDateLine(){
+  const d = new Date();
+  const dows = ['일','월','화','수','목','금','토'];
+  $('#today-date').textContent = `${d.getMonth()+1}월 ${d.getDate()}일 ${dows[d.getDay()]}요일`;
+}
+
+function greeting(){
+  const h = new Date().getHours();
+  if(h < 11) return '좋은 아침이에요!';
+  if(h < 17) return '오늘도 신나게!';
+  if(h < 21) return '저녁도 힘차게!';
+  return '오늘 하루도 수고했어요!';
+}
+
+// 도장 조건: 그날의 챌린지를 모두 완료했으면 도장 (집안일은 무관)
+const isStampDay = rec => !!rec && rec.ct > 0 && rec.c.length >= rec.ct;
+
+function calcStreak(){
+  let streak = 0;
+  const d = new Date();
+  // 오늘이 아직 도장 조건 미달이면 어제부터 센다
+  if(!isStampDay(state.history[todayStr()])) d.setDate(d.getDate()-1);
+  while(true){
+    const rec = state.history[fmtDate(d)];
+    if(isStampDay(rec)){ streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  return streak;
+}
+
+function monthStamps(){
+  const now = new Date();
+  const prefix = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  return Object.keys(state.history).filter(k => k.startsWith(prefix) && isStampDay(state.history[k])).length;
+}
+
+function renderHome(){
+  renderDateLine();
+  $('#greeting').textContent = `${state.childName}, ${greeting()}`;
+  $('#stamp-who').textContent = `${state.childName} · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`;
+
+  const chals = activeChallenges();
+  const info = syncHistory();
+
+  $('#streak').textContent = calcStreak();
+  $('#today-earned').textContent = comma(state.history[state.today].earned);
+  $('#month-stamps').textContent = monthStamps();
+  $('#progress-count').textContent = `${info.doneCount} / ${info.total}`;
+  $('#progress-bar').style.width = info.total ? (info.doneCount/info.total*100)+'%' : '0%';
+  $('#chal-badge').textContent = `${chals.filter(c=>state.done.challenges[c.id]).length}/${chals.length}`;
+  $('#chore-badge').textContent = `${state.chores.filter(c=>state.done.chores[c.id]).length}/${state.chores.length}`;
+
+  const cheers = ['오늘 미션을 모두 하면 참 잘했어요 도장을 받아요! 💮','하나씩 해볼까요? 할 수 있어요! 💪','미션 완료하고 도장 받자! 🌟'];
+  $('#cheer-msg').textContent = info.all ? '오늘 미션 완료! 참 잘했어요 💮' : cheers[new Date().getDate() % cheers.length];
+
+  // 챌린지 목록
+  const cl = $('#challenge-list');
+  cl.innerHTML = '';
+  if(chals.length === 0) cl.innerHTML = '<div class="empty">진행 중인 챌린지가 없어요.<br>설정에서 추가해 주세요!</div>';
+  chals.forEach(c => {
+    const done = !!state.done.challenges[c.id];
+    cl.appendChild(itemCard(c, done, 'challenges', ddayLabel(c), done ? '완료! 🎉' : null));
+  });
+
+  // 집안일 목록
+  const hl = $('#chore-list');
+  hl.innerHTML = '';
+  if(state.chores.length === 0) hl.innerHTML = '<div class="empty">등록된 집안일이 없어요.<br>설정에서 추가해 주세요!</div>';
+  state.chores.forEach(c => {
+    const done = !!state.done.chores[c.id];
+    hl.appendChild(itemCard(c, done, 'chores', `${comma(c.amount)}원 받아요`, done ? `+${comma(c.amount)}원 획득! 💰` : null, true));
+  });
+}
+
+// 30일 이하 단기 챌린지: 기간 중 완료한 날 수
+function countChallengeDone(c){
+  return Object.keys(state.history)
+    .filter(d => d >= c.start && d <= c.end && (state.history[d].c || []).includes(c.id)).length;
+}
+
+function itemCard(item, done, kind, meta, doneMeta, isChore){
+  const el = document.createElement('div');
+  el.className = 'item-card' + (isChore ? ' chore' : '') + (done ? ' done' : '');
+
+  // 단기 챌린지(30일 이하)는 완료 도장 진행판 표시
+  let stampsHTML = '';
+  if(kind === 'challenges' && item.start && item.end){
+    const len = Math.round((new Date(item.end+'T00:00:00') - new Date(item.start+'T00:00:00'))/86400000) + 1;
+    if(len > 0 && len <= 30){
+      const cnt = Math.min(countChallengeDone(item), len);
+      stampsHTML = '<div class="stamp-row">' +
+        Array.from({length: len}, (_, i) =>
+          i < cnt ? '<span class="stamp-dot hit">💮</span>' : '<span class="stamp-dot"></span>'
+        ).join('') + '</div>';
+    }
+  }
+
+  el.innerHTML = `
+    <div class="emoji">${emojiFor(item.name)}</div>
+    <div class="info">
+      <div class="name">${item.name}</div>
+      <div class="meta">${done && doneMeta ? doneMeta : meta}</div>
+      ${stampsHTML}
+    </div>
+    <div class="check">${done ? '✓' : ''}</div>`;
+  el.addEventListener('click', () => onItemTap(kind, item.id, el));
+  return el;
+}
+
+/* 저금통으로 날아가는 코인 */
+function flyCoin(from, to){
+  const coin = document.createElement('div');
+  coin.className = 'coin';
+  coin.textContent = '🪙';
+  const x0 = from.left + from.width/2, y0 = from.top + from.height/2;
+  const dx = (to.left + to.width/2) - x0;
+  const dy = (to.top + to.height/2) - y0;
+  coin.style.left = x0 + 'px';
+  coin.style.top = y0 + 'px';
+  document.body.appendChild(coin);
+  const anim = coin.animate([
+    {transform:'translate(-50%,-50%) scale(1)', opacity:1},
+    {transform:`translate(calc(-50% + ${dx*0.5}px), calc(-50% + ${dy*0.5 - 110}px)) scale(1.25)`, opacity:1, offset:.55},
+    {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.45)`, opacity:.85},
+  ], {duration: 750, easing: 'cubic-bezier(.35,.6,.4,1)'});
+  anim.onfinish = () => {
+    coin.remove();
+    playNotes([[1319,0,.09],[1760,.08,.22]]);   // 짤랑!
+    const pill = $('#piggy-pill');
+    if(pill){
+      pill.classList.remove('bump');
+      void pill.offsetWidth;
+      pill.classList.add('bump');
+    }
+  };
+}
+
+let pendingUndo = null;
+function onItemTap(kind, id, cardEl){
+  if(state.done[kind][id]){
+    pendingUndo = {kind, id};
+    openModal('undo-modal');
+    return;
+  }
+  state.done[kind][id] = true;
+  const info = syncHistory();
+  ding();
+
+  // 집안일: 체크한 자리에서 저금통으로 코인이 날아간다
+  if(kind === 'chores' && cardEl){
+    const checkEl = cardEl.querySelector('.check');
+    const piggy = $('#piggy-pill');
+    if(checkEl && piggy) flyCoin(checkEl.getBoundingClientRect(), piggy.getBoundingClientRect());
+  }
+  renderHome();
+
+  const chals = activeChallenges();
+  const chalAll = chals.length > 0 && chals.every(c => state.done.challenges[c.id]);
+  const choreAll = state.chores.length > 0 && state.chores.every(c => state.done.chores[c.id]);
+
+  if(info.all && !state.stampShown){
+    state.stampShown = true;
+    state.chalCelebrated = true;
+    state.choreCelebrated = true;
+    save();
+    setTimeout(celebrate, 550);
+  }else if(kind === 'challenges' && chalAll && !state.chalCelebrated){
+    state.chalCelebrated = true;
+    save();
+    showBanner('chal');
+  }else if(kind === 'chores' && choreAll && !state.choreCelebrated){
+    state.choreCelebrated = true;
+    save();
+    showBanner('chore', info.earned);
+  }else if(kind === 'challenges'){
+    const msg = pick(PRAISE_CHALLENGE);
+    showToast(msg);
+    speak(msg);
+  }else{
+    const item = state.chores.find(c => c.id === id);
+    const msg = pick(PRAISE_CHORE);
+    showToast(`${msg} (+${comma(item ? item.amount : 0)}원)`);
+    speak(msg);
+  }
+}
+
+/* 메시지 읽어주기 (음성 합성)
+   기기에 설치된 한국어 음성 중 신경망(Natural/Neural)·Google 음성을 우선 사용한다.
+   Windows 태블릿은 Edge, Android는 Chrome(Google TTS)에서 가장 자연스럽다. */
+let koVoices = [];
+function refreshVoices(){
+  try{
+    koVoices = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+  }catch(e){ koVoices = []; }
+  const sel = $('#voice-select');
+  if(!sel) return;
+  const cur = state.voiceName || '';
+  sel.innerHTML = '<option value="">자동 (가장 자연스러운 목소리)</option>' +
+    koVoices.map(v =>
+      `<option value="${escapeAttr(v.name)}"${v.name === cur ? ' selected' : ''}>${escapeAttr(v.name.replace(/Microsoft |Google /g,''))}</option>`
+    ).join('');
+}
+function voiceScore(v){
+  if(/natural|neural/i.test(v.name)) return 4;   // Edge 신경망 음성 (SunHi 등)
+  if(/google/i.test(v.name)) return 3;           // Android/Chrome Google TTS
+  if(/premium|enhanced|siri|yuna/i.test(v.name)) return 2;
+  return 1;
+}
+function pickVoice(){
+  if(state.voiceName){
+    const v = koVoices.find(v => v.name === state.voiceName);
+    if(v) return v;
+  }
+  return koVoices.slice().sort((a,b) => voiceScore(b) - voiceScore(a))[0] || null;
+}
+function speak(text, force){
+  if(!force && state.speak === false) return;
+  try{
+    const clean = String(text).replace(/[\p{Extended_Pictographic}‍️]/gu, '').trim();
+    if(!clean) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'ko-KR';
+    const v = pickVoice();
+    if(v) u.voice = v;
+    u.rate = 1.0; u.pitch = 1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function showBanner(type, earned){
+  const b = $('#banner');
+  let title, msg;
+  if(type === 'chal'){
+    $('#b-emoji').textContent = '🏆';
+    title = '오늘의 챌린지 모두 성공!';
+    msg = pick(MSG_CHAL_ALL);
+  }else{
+    $('#b-emoji').textContent = '💰';
+    title = '집안일 돕기 모두 완료!';
+    msg = `오늘 네 힘으로 ${comma(earned)}원을 모았어. ${pick(MSG_CHORE_ALL)}`;
+  }
+  $('#b-title').textContent = title;
+  $('#b-msg').textContent = msg;
+  b.classList.remove('chal','chore');
+  b.classList.add(type);
+  $('#banner-bg').classList.add('show');
+  playNotes([[659,0,.18],[784,.13,.18],[1047,.26,.4]]);
+  confetti(35);
+  speak(`${title} ${msg}`);
+}
+function closeBanner(){
+  $('#banner-bg').classList.remove('show');
+  try{ speechSynthesis.cancel(); }catch(e){}
+}
+$('#b-close').addEventListener('click', closeBanner);
+$('#banner-bg').addEventListener('click', e => { if(e.target === e.currentTarget) closeBanner(); });
+
+$('#undo-ok').addEventListener('click', () => {
+  if(pendingUndo){
+    delete state.done[pendingUndo.kind][pendingUndo.id];
+    state.stampShown = false;
+    if(pendingUndo.kind === 'challenges') state.chalCelebrated = false;
+    else state.choreCelebrated = false;
+    pendingUndo = null;
+    syncHistory();
+    renderHome();
+  }
+  closeModal('undo-modal');
+});
+
+function celebrate(){
+  closeBanner();
+  const q = pick(MSG_STAMP);
+  $('#stamp-q').textContent = q;
+  $('#stamp-overlay').classList.add('show');
+  fanfare();
+  confetti(90);
+  setTimeout(() => confetti(50), 900);
+  setTimeout(() => speak(`${state.childName}, 참 잘했어요! ${q}`), 700);
+}
+$('#stamp-overlay').addEventListener('click', () => {
+  $('#stamp-overlay').classList.remove('show');
+  try{ speechSynthesis.cancel(); }catch(e){}
+});
+
+/* ================= 모달 공통 ================= */
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.addEventListener('click', () => {
+    const id = b.dataset.close;
+    const el = document.getElementById(id);
+    el.classList.remove('show');
+    if(id === 'settings-page') renderHome();
+  });
+});
+
+/* ================= 부모 게이트 ================= */
+let gateAnswer = 0;
+$('#btn-settings').addEventListener('click', () => {
+  const a = 3 + Math.floor(Math.random()*7);    // 몫 3~9
+  const b = 3 + Math.floor(Math.random()*7);    // 나누는 수 3~9
+  gateAnswer = a;
+  $('#gate-question').textContent = `${a*b} ÷ ${b} = ?`;
+  $('#gate-answer').value = '';
+  $('#gate-answer').placeholder = '정답';
+  openModal('gate-modal');
+  setTimeout(() => $('#gate-answer').focus(), 100);
+});
+function tryGate(){
+  if(Number($('#gate-answer').value) === gateAnswer){
+    closeModal('gate-modal');
+    openSettings();
+  }else{
+    $('#gate-answer').value = '';
+    $('#gate-answer').placeholder = '다시 해보세요!';
+  }
+}
+$('#gate-ok').addEventListener('click', tryGate);
+$('#gate-answer').addEventListener('keydown', e => { if(e.key === 'Enter') tryGate(); });
+
+/* ================= 설정 페이지 (임시본 편집 → 저장 버튼으로 반영) ================= */
+let draft = null, draftSnapshot = '';
+const draftJson = () => JSON.stringify(draft);
+
+function openSettings(){
+  draft = {
+    childName: state.childName,
+    challenges: state.challenges.map(c => ({...c})),
+    chores: state.chores.map(c => ({...c})),
+  };
+  draftSnapshot = draftJson();
+  $('#set-name').value = draft.childName;
+  renderSettingLists();
+  $('#settings-page').classList.add('show');
+}
+$('#set-name').addEventListener('input', e => { if(draft) draft.childName = e.target.value; });
+
+function closeSettings(){
+  $('#settings-page').classList.remove('show');
+  draft = null;
+  renderHome();
+}
+$('#settings-save').addEventListener('click', () => {
+  if(!draft) return;
+  state.childName = draft.childName.trim() || '우리 아이';
+  state.challenges = draft.challenges.filter(c => c.name.trim());
+  state.chores = draft.chores.filter(c => c.name.trim());
+  // 삭제된 항목의 오늘 완료 기록 정리
+  const cIds = new Set(state.challenges.map(c => c.id));
+  const hIds = new Set(state.chores.map(c => c.id));
+  Object.keys(state.done.challenges).forEach(id => { if(!cIds.has(id)) delete state.done.challenges[id]; });
+  Object.keys(state.done.chores).forEach(id => { if(!hIds.has(id)) delete state.done.chores[id]; });
+  save();
+  closeSettings();
+  showToast('저장했어요 ✅');
+});
+$('#settings-back').addEventListener('click', () => {
+  if(draft && draftJson() !== draftSnapshot) openModal('discard-modal');
+  else closeSettings();
+});
+$('#discard-ok').addEventListener('click', () => {
+  closeModal('discard-modal');
+  closeSettings();
+});
+
+function renderSettingLists(){
+  // 챌린지
+  const cWrap = $('#set-challenges');
+  cWrap.innerHTML = '';
+  draft.challenges.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'sort-item';
+    row.dataset.id = c.id;
+    row.innerHTML = `
+      <div class="drag-handle">≡</div>
+      <div class="sort-row2">
+        <div class="row"><input class="name-in" value="${escapeAttr(c.name)}" placeholder="챌린지 이름"></div>
+        <div class="row">
+          <input class="date-in" type="date" value="${c.start||''}" title="시작일">
+          <span class="tilde">~</span>
+          <input class="date-in" type="date" value="${c.end||''}" title="종료일">
+        </div>
+        <div class="row">
+          <span class="chip" data-days="7">7일</span>
+          <span class="chip" data-days="14">14일</span>
+          <span class="chip" data-days="21">21일</span>
+          <span class="chip" data-days="30">30일</span>
+          <span class="chip clear">기간 없음</span>
+        </div>
+      </div>
+      <button class="del-btn">✕</button>`;
+    const [nameIn, startIn, endIn] = row.querySelectorAll('input');
+    nameIn.addEventListener('input', () => { c.name = nameIn.value; });
+
+    // 기간 칩: 오늘부터 N일로 세팅, 현재 기간과 일치하면 강조
+    const chips = row.querySelectorAll('.chip[data-days]');
+    const markChips = () => {
+      let len = 0;
+      if(c.start && c.end) len = Math.round((new Date(c.end+'T00:00:00') - new Date(c.start+'T00:00:00'))/86400000) + 1;
+      chips.forEach(ch => ch.classList.toggle('on', Number(ch.dataset.days) === len));
+    };
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      const n = Number(ch.dataset.days);
+      const end = new Date();
+      end.setDate(end.getDate() + n - 1);
+      c.start = todayStr();
+      c.end = fmtDate(end);
+      startIn.value = c.start;
+      endIn.value = c.end;
+      markChips();
+    }));
+    row.querySelector('.chip.clear').addEventListener('click', () => {
+      c.start = ''; c.end = '';
+      startIn.value = ''; endIn.value = '';
+      markChips();
+    });
+    startIn.addEventListener('change', () => { c.start = startIn.value; markChips(); });
+    endIn.addEventListener('change', () => { c.end = endIn.value; markChips(); });
+    markChips();
+    row.querySelector('.del-btn').addEventListener('click', () => {
+      draft.challenges = draft.challenges.filter(x => x.id !== c.id);
+      renderSettingLists();
+    });
+    cWrap.appendChild(row);
+  });
+
+  // 집안일
+  const hWrap = $('#set-chores');
+  hWrap.innerHTML = '';
+  draft.chores.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'sort-item';
+    row.dataset.id = c.id;
+    row.innerHTML = `
+      <div class="drag-handle">≡</div>
+      <input class="name-in" value="${escapeAttr(c.name)}" placeholder="집안일 이름">
+      <input class="amount-in" type="number" inputmode="numeric" value="${c.amount}" min="0" step="50">
+      <button class="del-btn">✕</button>`;
+    const [nameIn, amountIn] = row.querySelectorAll('input');
+    nameIn.addEventListener('input', () => { c.name = nameIn.value; });
+    amountIn.addEventListener('input', () => { c.amount = Number(amountIn.value)||0; });
+    row.querySelector('.del-btn').addEventListener('click', () => {
+      draft.chores = draft.chores.filter(x => x.id !== c.id);
+      renderSettingLists();
+    });
+    hWrap.appendChild(row);
+  });
+
+  makeSortable(cWrap, order => { draft.challenges = order.map(id => draft.challenges.find(c => c.id === id)); });
+  makeSortable(hWrap, order => { draft.chores = order.map(id => draft.chores.find(c => c.id === id)); });
+}
+
+function escapeAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+$('#add-challenge').addEventListener('click', () => {
+  draft.challenges.push({id: uid(), name: '', start: '', end: ''});
+  renderSettingLists();
+  const rows = $('#set-challenges').querySelectorAll('.name-in');
+  rows[rows.length-1].focus();
+});
+$('#add-chore').addEventListener('click', () => {
+  draft.chores.push({id: uid(), name: '', amount: 100});
+  renderSettingLists();
+  const rows = $('#set-chores').querySelectorAll('.name-in');
+  rows[rows.length-1].focus();
+});
+
+/* ================= 예시에서 고르기 ================= */
+const EXAMPLE_CHALLENGES = [
+  {cat:'🏠 생활습관', items:[
+    '아침에 스스로 이불 정리하기','신발을 가지런히 놓기','식사 후 그릇을 싱크대로 가져가기',
+    '자기 물통에 물 채우기','잠옷을 정해진 곳에 두기','자기 가방 제자리에 놓기',
+    '외출 준비를 스스로 끝내기','외출 후 모자를 제자리에 두기',
+  ]},
+  {cat:'🍽️ 식사', items:[
+    '숟가락을 떨어뜨리지 않고 끝까지 먹기','식사 중 자리에서 일어나지 않기','새로운 반찬 한 입 먹어보기',
+    '식사 후 입 닦기','식탁까지 자기 식기 가져오기',
+  ]},
+  {cat:'🧸 정리', items:[
+    '책 5권 제자리에 꽂기','블록을 종류별로 정리하기','색연필 제자리에 넣기',
+    '놀이 시작 전보다 더 깨끗하게 만들기','거실에 있는 자기 물건 모두 치우기',
+  ]},
+  {cat:'🚿 위생', items:[
+    '손 씻을 때 비누로 20초 씻기','양치 후 컵까지 정리하기','스스로 머리 빗기',
+    '손톱 확인하기','휴지 사용 후 휴지통에 버리기',
+  ]},
+  {cat:'👕 옷', items:[
+    '양말 스스로 신기','입은 옷 빨래통에 넣기','외투 걸어두기','내일 입을 옷 미리 준비하기',
+  ]},
+];
+// 용돈 벌이는 "당연히 할 일"이 아니라 가족에게 기여하는 일 위주
+const EXAMPLE_CHORES = [
+  {cat:'🍽️ 식사 준비', items:[
+    '가족 수저 놓기','컵과 물 준비하기','식사 전 식탁 닦기','식사 후 식탁 닦기',
+  ]},
+  {cat:'👕 빨래', items:[
+    '양말 짝 맞추기','깨끗한 수건 개기','자기 옷 서랍에 넣기','세탁물을 세탁실로 가져가기',
+  ]},
+  {cat:'🧹 청소', items:[
+    '물티슈로 식탁 닦기','손걸레로 바닥 닦기','미니 빗자루로 먼지 쓸기','현관 신발 정리하기',
+  ]},
+  {cat:'🌱 식물 돌보기', items:[
+    '화분 물 주기','잎 닦아주기','새싹 키우기',
+  ]},
+  {cat:'🛒 생활 관리', items:[
+    '우편물 가져오기','가벼운 택배 현관으로 옮기기','생수병 정리하기',
+    '냉장고 음료 채워 넣기','재활용 분리하기 (보호자와 함께)',
+  ]},
+  {cat:'🐶 반려동물 돌보기', items:[
+    '사료 담기','물 갈아주기','반려동물 장난감 정리하기',
+  ]},
+  {cat:'🌞 아침·저녁 루틴', items:[
+    '아침에 커튼 열기','저녁에 커튼 닫기','실내 조명 켜고 끄기','내일 입을 옷 꺼내두기',
+  ]},
+];
+
+let exampleType = 'challenge';
+function openExamples(type){
+  exampleType = type;
+  $('#ex-title').textContent = type === 'challenge' ? '💡 챌린지 예시' : '💡 집안일 돕기 예시';
+  const wrap = $('#ex-list');
+  wrap.innerHTML = '';
+  const data = type === 'challenge' ? EXAMPLE_CHALLENGES : EXAMPLE_CHORES;
+  const existing = () => new Set((type === 'challenge' ? draft.challenges : draft.chores).map(x => x.name.trim()));
+  data.forEach(group => {
+    const h = document.createElement('div');
+    h.className = 'ex-cat';
+    h.textContent = group.cat;
+    wrap.appendChild(h);
+    group.items.forEach(name => {
+      const el = document.createElement('div');
+      el.className = 'ex-item';
+      const has = existing().has(name);
+      el.innerHTML = `<span>${name}</span><span class="mark">${has ? '✓ 있어요' : '+ 추가'}</span>`;
+      if(has) el.classList.add('added');
+      el.addEventListener('click', () => {
+        if(el.classList.contains('added')) return;
+        if(type === 'challenge') draft.challenges.push({id: uid(), name, start:'', end:''});
+        else draft.chores.push({id: uid(), name, amount: 100});
+        el.classList.add('added');
+        el.querySelector('.mark').textContent = '✓ 추가됨';
+      });
+      wrap.appendChild(el);
+    });
+  });
+  openModal('example-modal');
+}
+$('#pick-challenge').addEventListener('click', () => openExamples('challenge'));
+$('#pick-chore').addEventListener('click', () => openExamples('chore'));
+$('#ex-done').addEventListener('click', renderSettingLists);
+
+/* 드래그 앤 드롭 (터치 지원)
+   주의: 드래그 중 행을 insertBefore로 옮기면 그 요소의 포인터 캡처가 풀리므로,
+   캡처 대신 document에 리스너를 걸고 위치가 실제로 바뀔 때만 DOM을 옮긴다. */
+function makeSortable(container, onReorder){
+  container.querySelectorAll('.drag-handle').forEach(handle => {
+    handle.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const dragEl = handle.closest('.sort-item');
+      dragEl.classList.add('dragging');
+
+      const move = ev => {
+        ev.preventDefault();
+        const y = ev.clientY;
+        const siblings = [...container.querySelectorAll('.sort-item:not(.dragging)')];
+        const next = siblings.find(s => {
+          const r = s.getBoundingClientRect();
+          return y < r.top + r.height/2;
+        }) || null;
+        if(next !== dragEl && next !== dragEl.nextElementSibling){
+          container.insertBefore(dragEl, next);
+        }
+      };
+      const up = () => {
+        dragEl.classList.remove('dragging');
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        onReorder([...container.querySelectorAll('.sort-item')].map(el => el.dataset.id));
+      };
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
+    });
+  });
+}
+
+/* 태블릿 설정 — 화면 항상 켜두기
+   표준 Wake Lock API는 https(또는 localhost)에서만 동작한다.
+   파일로 직접 열거나 http로 열었을 때는 보이지 않는 영상을 재생해
+   기기가 잠들지 않게 하는 대체 방식을 시도한다. */
+let wakeLock = null, awakeVideo = null;
+const setWakeUI = on => $('#wake-toggle').classList.toggle('on', on);
+
+function startAwakeVideo(){
+  if(awakeVideo) return Promise.resolve(true);
+  try{
+    const canvas = document.createElement('canvas');
+    canvas.width = 36; canvas.height = 36;
+    const ctx = canvas.getContext('2d');
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.loop = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.srcObject = canvas.captureStream(1);
+    v.style.cssText = 'position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+    document.body.appendChild(v);
+    let tick = 0;
+    const timer = setInterval(() => {
+      ctx.fillStyle = (tick++ % 2) ? '#000001' : '#000002';
+      ctx.fillRect(0, 0, 36, 36);
+    }, 1000);
+    awakeVideo = {v, timer};
+    return v.play().then(() => true).catch(() => { stopAwakeVideo(); return false; });
+  }catch(e){ return Promise.resolve(false); }
+}
+function stopAwakeVideo(){
+  if(!awakeVideo) return;
+  clearInterval(awakeVideo.timer);
+  try{ awakeVideo.v.pause(); awakeVideo.v.remove(); }catch(e){}
+  awakeVideo = null;
+}
+
+async function enableKeepAwake(silent){
+  if(navigator.wakeLock){
+    try{
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+      setWakeUI(true);
+      if(!silent) showToast('화면을 계속 켜둘게요 ✅');
+      return true;
+    }catch(e){}
+  }
+  const ok = await startAwakeVideo();
+  setWakeUI(ok);
+  if(!silent){
+    showToast(ok
+      ? '화면 유지 모드를 켰어요 (기기에 따라 안 될 수 있어요)'
+      : '여기서는 지원되지 않아요. 태블릿 설정에서 화면 시간 제한을 늘려 주세요');
+  }
+  return ok;
+}
+function disableKeepAwake(){
+  if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
+  stopAwakeVideo();
+  setWakeUI(false);
+}
+
+$('#wake-toggle').addEventListener('click', async () => {
+  if(wakeLock || awakeVideo){
+    disableKeepAwake();
+    state.keepAwake = false;
+  }else{
+    state.keepAwake = await enableKeepAwake(false);
+  }
+  save();
+});
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible' && state.keepAwake && !wakeLock && !awakeVideo) enableKeepAwake(true);
+});
+// 지난번에 켜뒀다면 자동 복원: Wake Lock은 바로, 영상 방식은 첫 터치 때 다시 켠다
+if(state.keepAwake){
+  enableKeepAwake(true).then(ok => {
+    if(!ok){
+      const retry = () => { document.removeEventListener('pointerdown', retry); enableKeepAwake(true); };
+      document.addEventListener('pointerdown', retry);
+    }
+  });
+}
+
+$('#sound-toggle').classList.toggle('on', state.sound !== false);
+$('#sound-toggle').addEventListener('click', () => {
+  state.sound = !state.sound;
+  $('#sound-toggle').classList.toggle('on', state.sound);
+  save();
+  if(state.sound) ding();
+});
+
+$('#speak-toggle').classList.toggle('on', state.speak !== false);
+$('#speak-toggle').addEventListener('click', () => {
+  state.speak = state.speak === false;
+  $('#speak-toggle').classList.toggle('on', state.speak !== false);
+  save();
+  if(state.speak !== false) speak('이제 칭찬을 읽어줄게요!');
+  else { try{ speechSynthesis.cancel(); }catch(e){} }
+});
+
+/* 목소리 선택 */
+try{
+  refreshVoices();
+  speechSynthesis.onvoiceschanged = refreshVoices;
+}catch(e){}
+$('#voice-select').addEventListener('change', e => {
+  state.voiceName = e.target.value;
+  save();
+});
+$('#voice-preview').addEventListener('click', () => {
+  speak(`${state.childName}, 참 잘했어요! 오늘도 스스로 해냈네요.`, true);
+});
+
+/* ================= 날씨 (Open-Meteo, 무료·키 불필요) ================= */
+const WMO_LABELS = [
+  [[0],'☀️ 맑음'], [[1,2],'🌤️ 구름 조금'], [[3],'☁️ 흐림'], [[45,48],'🌫️ 안개'],
+  [[51,53,55,56,57],'🌦️ 이슬비'], [[61,63,65,66,67],'🌧️ 비'],
+  [[71,73,75,77,85,86],'❄️ 눈'], [[80,81,82],'🌧️ 소나기'], [[95,96,99],'⛈️ 천둥번개'],
+];
+function wmoLabel(code){
+  for(const [codes, label] of WMO_LABELS) if(codes.includes(code)) return label;
+  return '🌡️';
+}
+const isRainy = code => (code >= 51 && code <= 67) || (code >= 80 && code <= 99);
+const isSnowy = code => (code >= 71 && code <= 77) || code === 85 || code === 86;
+
+// 위치 권한이 막힌 환경(파일로 열기, http 접속)을 위한 직접 선택용 도시 목록
+const KOREA_CITIES = [
+  ['서울', 37.57, 126.98], ['인천', 37.46, 126.71], ['수원', 37.26, 127.03], ['고양', 37.66, 126.83],
+  ['성남', 37.42, 127.13], ['용인', 37.24, 127.18], ['부산', 35.18, 129.08], ['대구', 35.87, 128.60],
+  ['대전', 36.35, 127.38], ['광주', 35.16, 126.85], ['울산', 35.54, 129.31], ['세종', 36.48, 127.29],
+  ['청주', 36.64, 127.49], ['천안', 36.81, 127.15], ['전주', 35.82, 127.15], ['포항', 36.02, 129.36],
+  ['창원', 35.23, 128.68], ['춘천', 37.88, 127.73], ['강릉', 37.75, 128.90], ['제주', 33.50, 126.53],
+];
+
+// 위치는 처음 한 번만: 브라우저 위치 권한 → 실패 시 IP 기반 근사 위치
+async function getWeatherLoc(){
+  if(state.weatherLoc) return state.weatherLoc;
+  let loc = null;
+  if(navigator.geolocation){
+    loc = await new Promise(res => {
+      try{
+        navigator.geolocation.getCurrentPosition(
+          p => res({lat: p.coords.latitude, lon: p.coords.longitude}),
+          () => res(null),
+          {timeout: 8000, maximumAge: 600000});
+      }catch(e){ res(null); }
+    });
+  }
+  if(!loc){
+    try{
+      const j = await (await fetch('https://ipapi.co/json/')).json();
+      if(j && j.latitude) loc = {lat: j.latitude, lon: j.longitude};
+    }catch(e){}
+  }
+  if(loc){ state.weatherLoc = loc; save(); }
+  return loc;
+}
+
+async function updateWeather(force){
+  const card = $('#weather-card');
+  if(state.weatherOn === false){ card.hidden = true; return; }
+  const cache = state.weatherCache;
+  if(!force && cache && cache.date === todayStr() && (Date.now() - cache.at) < 3*3600*1000){
+    renderWeather(cache.data);
+    return;
+  }
+  const loc = await getWeatherLoc();
+  if(!loc){
+    // 위치를 어떤 방법으로도 못 얻음 → 부모가 해결할 수 있게 안내 표시
+    card.innerHTML = '<div class="w-tip">📍 날씨를 보려면 설정 → 날씨 지역에서 가까운 도시를 선택해 주세요.</div>';
+    card.hidden = false;
+    return;
+  }
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}`
+      + `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`
+      + `&timezone=auto&forecast_days=2`;
+    const j = await (await fetch(url)).json();
+    if(!j.daily) throw new Error('no daily');
+    state.weatherCache = {date: todayStr(), at: Date.now(), data: j.daily};
+    save();
+    renderWeather(j.daily);
+  }catch(e){
+    if(cache) renderWeather(cache.data);
+    else card.hidden = true;   // 오프라인이면 조용히 숨김
+  }
+}
+
+function renderWeather(d){
+  const card = $('#weather-card');
+  if(state.weatherOn === false || !d || !d.weather_code){ card.hidden = true; return; }
+  const day = i => `
+    <div class="w-day">
+      <div class="w-when">${i === 0 ? '오늘' : '내일'}</div>
+      <div class="w-main">${wmoLabel(d.weather_code[i])}</div>
+      <div class="w-temp">${Math.round(d.temperature_2m_min[i])}° ~ ${Math.round(d.temperature_2m_max[i])}°</div>
+      <div class="w-rain">💧 비 올 확률 ${d.precipitation_probability_max[i] != null ? d.precipitation_probability_max[i] : 0}%</div>
+    </div>`;
+  let tip = '';
+  const tCode = d.weather_code[1], tRain = d.precipitation_probability_max[1] || 0;
+  if(isSnowy(tCode)) tip = '⛄ 내일 눈 소식! 따뜻한 옷이랑 장갑을 준비해 볼까?';
+  else if(isRainy(tCode) || tRain >= 50) tip = '☔ 내일 비 소식! 우산이랑 장화를 미리 챙겨볼까?';
+  card.innerHTML = day(0) + day(1) + (tip ? `<div class="w-tip">${tip}</div>` : '');
+  card.hidden = false;
+}
+
+$('#weather-toggle').classList.toggle('on', state.weatherOn !== false);
+$('#weather-toggle').addEventListener('click', () => {
+  state.weatherOn = state.weatherOn === false;
+  $('#weather-toggle').classList.toggle('on', state.weatherOn !== false);
+  save();
+  if(state.weatherOn !== false) updateWeather(true);
+  else $('#weather-card').hidden = true;
+});
+
+/* 날씨 지역 직접 선택 */
+const citySel = $('#city-select');
+citySel.innerHTML = '<option value="">자동 (위치 권한)</option>' +
+  KOREA_CITIES.map(c => `<option value="${c[0]}"${state.weatherCity === c[0] ? ' selected' : ''}>${c[0]}</option>`).join('');
+citySel.addEventListener('change', () => {
+  const city = KOREA_CITIES.find(c => c[0] === citySel.value);
+  if(city){
+    state.weatherCity = city[0];
+    state.weatherLoc = {lat: city[1], lon: city[2]};
+  }else{
+    state.weatherCity = '';
+    state.weatherLoc = null;   // 다시 자동 감지 시도
+  }
+  state.weatherCache = null;
+  save();
+  updateWeather(true);
+});
+
+$('#fullscreen-btn').addEventListener('click', () => {
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(()=>{});
+});
+document.addEventListener('fullscreenchange', () => {
+  $('#fullscreen-btn').textContent = document.fullscreenElement ? '전체 화면 끄기' : '전체 화면 켜기';
+});
+
+$('#reset-all').addEventListener('click', () => {
+  if(confirm('정말 모든 기록(도장, 완료 내역)을 삭제할까요?\n챌린지/집안일 목록은 유지됩니다.')){
+    state.history = {};
+    state.done = {challenges:{}, chores:{}};
+    state.stampShown = false;
+    state.chalCelebrated = false;
+    state.choreCelebrated = false;
+    save(); renderHome();
+    showToast('기록을 초기화했어요');
+  }
+});
+
+/* ================= 캘린더 ================= */
+let calYear, calMonth; // month: 0-11
+$('#btn-cal').addEventListener('click', () => {
+  const now = new Date();
+  calYear = now.getFullYear(); calMonth = now.getMonth();
+  renderCalendar();
+  $('#calendar-page').classList.add('show');
+});
+$('#cal-prev').addEventListener('click', () => { calMonth--; if(calMonth < 0){calMonth = 11; calYear--;} renderCalendar(); });
+$('#cal-next').addEventListener('click', () => { calMonth++; if(calMonth > 11){calMonth = 0; calYear++;} renderCalendar(); });
+
+function renderCalendar(){
+  $('#cal-title').textContent = `${calYear}년 ${calMonth+1}월`;
+  const grid = $('#cal-grid');
+  grid.innerHTML = '';
+  ['일','월','화','수','목','금','토'].forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow' + (i===0 ? ' sun' : '');
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const first = new Date(calYear, calMonth, 1);
+  const startDow = first.getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const t = todayStr();
+  let success = 0, earned = 0;
+
+  for(let i = 0; i < startDow; i++){
+    grid.appendChild(Object.assign(document.createElement('div'), {className:'cal-day other'}));
+  }
+  for(let day = 1; day <= daysInMonth; day++){
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const rec = state.history[ds];
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (ds === t ? ' today' : '') + (rec ? ' has' : '');
+    let markHtml = '';
+    if(rec){
+      earned += rec.earned || 0;
+      if(isStampDay(rec)){ success++; markHtml = '<div class="mark">💮</div>'; }
+      else if((rec.c.length + rec.h.length) > 0){
+        markHtml = `<div class="partial">${rec.c.length + rec.h.length}/${rec.ct + rec.ht}</div>`;
+      }
+    }
+    el.innerHTML = `<div class="num">${day}</div>${markHtml}`;
+    if(rec) el.addEventListener('click', () => showDayDetail(ds, rec));
+    grid.appendChild(el);
+  }
+  $('#cal-success').textContent = success;
+  $('#cal-earned').textContent = comma(earned);
+}
+
+function showDayDetail(ds, rec){
+  const [y,m,d] = ds.split('-');
+  $('#day-title').textContent = `${Number(m)}월 ${Number(d)}일 ${isStampDay(rec) ? '💮' : ''}`;
+  const wrap = $('#day-detail');
+  wrap.innerHTML = '';
+  const nameOf = (list, id) => { const f = list.find(x => x.id === id); return f ? f.name : '(삭제된 항목)'; };
+  const addRow = (txt, ok) => {
+    const el = document.createElement('div');
+    el.className = 'd-item' + (ok ? '' : ' no');
+    el.textContent = (ok ? '✅ ' : '⬜ ') + txt;
+    wrap.appendChild(el);
+  };
+  state.challenges.forEach(c => { if(challengeActive(c, ds) || rec.c.includes(c.id)) addRow('🏆 ' + c.name, rec.c.includes(c.id)); });
+  state.chores.forEach(c => addRow('💪 ' + c.name, rec.h.includes(c.id)));
+  const earnEl = document.createElement('div');
+  earnEl.className = 'd-item';
+  earnEl.textContent = `💰 모은 용돈: ${comma(rec.earned)}원`;
+  wrap.appendChild(earnEl);
+  openModal('day-modal');
+}
+
+/* ================= 시작 ================= */
+checkRollover();
+renderHome();
+updateWeather();
+</script>
+</body>
+</html>
